@@ -13,8 +13,9 @@
  *   │  Keyboard hint           │
  *   └──────────────────────────┘
  *   BottomNav (from layout)
+ *   MatchModal (portal, above everything)
  *
- * Keyboard: ArrowRight = Like, ArrowLeft = Pass.
+ * Keyboard: ArrowRight = Like, ArrowLeft = Pass, Escape = close modal.
  */
 
 import { useCallback, useEffect, useState } from 'react';
@@ -24,23 +25,8 @@ import { SwipeButtons } from '@/components/discover/SwipeButtons';
 import { EmptyFeed } from '@/components/discover/EmptyFeed';
 import { DiscoverError } from '@/components/discover/DiscoverError';
 import { CardSkeleton } from '@/components/discover/CardSkeleton';
-import type { SwipeDirection } from '@/types';
-
-// ─── inline toast (M5 will replace this with a proper MatchModal) ─────────────
-
-function Toast({ message }: { message: string }) {
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center"
-    >
-      <div className="rounded-full border-2 border-[#111111] bg-[#FF3B7F] px-5 py-2 text-sm font-semibold text-white shadow-coy">
-        {message}
-      </div>
-    </div>
-  );
-}
+import { MatchModal } from '@/components/discover/MatchModal';
+import type { MatchResult, SwipeDirection } from '@/types';
 
 // ─── page ─────────────────────────────────────────────────────────────────────
 
@@ -48,30 +34,39 @@ export default function DiscoverPage() {
   const { profiles, currentProfile, isLoading, isSubmitting, error, isEmpty, swipe, reload } =
     useFeed();
 
-  // Lightweight inline match toast for M4 (full match modal comes in M5)
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  // ── Match modal state ─────────────────────────────────────────────────────
+  // Tracks the current match result to show in the modal.
+  // null = modal closed; MatchResult = modal open with that match data.
+  const [pendingMatch, setPendingMatch] = useState<MatchResult | null>(null);
+  const isModalOpen = pendingMatch !== null;
 
-  const showToast = useCallback((msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 2500);
+  const closeModal = useCallback(() => {
+    setPendingMatch(null);
   }, []);
 
-  // ── handle swipe (from card drag or buttons) ───────────────────────────────
+  // ── handle swipe (from card drag or buttons) ─────────────────────────────
   const handleSwipe = useCallback(
     async (_id: string, direction: SwipeDirection) => {
+      // Prevent new swipes while modal is open (guards against keyboard events)
+      if (isModalOpen) return;
+
       const result = await swipe(direction);
       if (result?.matched) {
-        showToast("🎉 It's a match! Check your chats.");
+        // Open modal with the match data returned by the API
+        // We guard against duplicate modal openings: if pendingMatch is already
+        // set (shouldn't happen since isModalOpen blocks re-entry), we ignore.
+        setPendingMatch((prev) => prev ?? result.match);
       }
     },
-    [swipe, showToast],
+    [swipe, isModalOpen],
   );
 
-  // ── keyboard shortcut handler ──────────────────────────────────────────────
+  // ── keyboard shortcut handler ────────────────────────────────────────────
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement).tagName;
       // Ignore if focus is inside an input / button to avoid accidental triggers
-      if (['INPUT', 'TEXTAREA', 'BUTTON'].includes((e.target as HTMLElement).tagName)) return;
+      if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(tag)) return;
       if (e.key === 'ArrowRight') {
         void handleSwipe(currentProfile?.id ?? '', 'like');
       } else if (e.key === 'ArrowLeft') {
@@ -82,11 +77,15 @@ export default function DiscoverPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [currentProfile, handleSwipe]);
 
-  // ── render ─────────────────────────────────────────────────────────────────
+  // ── render ───────────────────────────────────────────────────────────────
   return (
     <>
-      {/* Match toast (placeholder for M5 MatchModal) */}
-      {toastMessage && <Toast message={toastMessage} />}
+      {/* ── Match modal (rendered above everything) ── */}
+      <MatchModal
+        match={pendingMatch}
+        isOpen={isModalOpen}
+        onClose={closeModal}
+      />
 
       <div className="flex flex-col px-4 pb-4 pt-2" style={{ minHeight: 'calc(100dvh - 56px - 68px)' }}>
 
@@ -99,7 +98,7 @@ export default function DiscoverPage() {
               : error
                 ? ''
                 : currentProfile
-                  ? "Swipe right to like · left to pass"
+                  ? 'Swipe right to like · left to pass'
                   : ''}
         </p>
 
@@ -137,7 +136,7 @@ export default function DiscoverPage() {
                     void handleSwipe(currentProfile?.id ?? '', direction)
                   }
                   isSubmitting={isSubmitting}
-                  disabled={!currentProfile}
+                  disabled={!currentProfile || isModalOpen}
                 />
               </div>
 
