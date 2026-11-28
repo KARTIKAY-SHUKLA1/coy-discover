@@ -10,6 +10,7 @@
     "type-check": "tsc --noEmit",
     "db:migrate": "node --experimental-sqlite node_modules/tsx/dist/cli.mjs scripts/migrate.ts",
     "db:seed": "node --experimental-sqlite node_modules/tsx/dist/cli.mjs scripts/seed.ts",
+    "db:reset": "node -e \"const fs=require('fs');['db/coy.db','db/coy.db-shm','db/coy.db-wal'].forEach(f=>{try{fs.unlinkSync(f);console.log('deleted',f)}catch{}});console.log('DB reset — restart npm run dev to reseed')\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"

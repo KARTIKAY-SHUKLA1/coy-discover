@@ -34,6 +34,8 @@ Open [http://localhost:3000](http://localhost:3000) → navigate to **Discover**
 
 **Prerequisite:** Node.js 22+ (required for the built-in `node:sqlite` module)
 
+> **Feed looks empty?** Run `npm run db:reset` then restart `npm run dev`. This clears all swipes and re-seeds 30 fresh profiles.
+
 ---
 
 ## Milestones Completed
