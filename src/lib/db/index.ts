@@ -71,7 +71,7 @@ function createConnection(): DatabaseSync {
  * variable is sufficient.
  */
 export function getDb(): DatabaseSync {
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
     if (!globalThis._db) {
       globalThis._db = createConnection();
     }
