@@ -8,6 +8,12 @@ const nextConfig = {
         hostname: "randomuser.me",
         pathname: "/api/portraits/**",
       },
+      {
+        // ui-avatars.com — fallback when randomuser.me image fails to load
+        protocol: "https",
+        hostname: "ui-avatars.com",
+        pathname: "/api/**",
+      },
     ],
   },
   webpack: (config, { isServer }) => {

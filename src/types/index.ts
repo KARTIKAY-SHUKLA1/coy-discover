@@ -37,6 +37,8 @@ export interface ProfileFeedItem {
 
 export interface FeedResponse {
   profiles: ProfileFeedItem[];
+  /** Opaque cursor for the next page; null when no more profiles exist */
+  next_cursor: string | null;
 }
 
 // ─── Swipe ───────────────────────────────────────────────────────────────────
