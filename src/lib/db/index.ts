@@ -23,6 +23,7 @@ import fs from "fs";
 import path from "path";
 import { env } from "@/lib/env";
 import { runMigrations } from "./migrate";
+import { seed } from "@/lib/seed";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -35,8 +36,12 @@ declare global {
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 /**
- * Opens a new DatabaseSync connection, applies one-time PRAGMAs, and
- * runs any pending migrations.
+ * Opens a new DatabaseSync connection, applies one-time PRAGMAs, runs
+ * pending migrations, and auto-seeds if the database is empty.
+ *
+ * Auto-seeding ensures the app is usable immediately after cloning without
+ * needing to run `npm run db:seed` separately, and works even when the
+ * Next.js instrumentation hook doesn't fire (e.g. on some Windows setups).
  */
 function createConnection(): DatabaseSync {
   const dbPath = env.DB_PATH;
@@ -57,6 +62,15 @@ function createConnection(): DatabaseSync {
 
   // Run any pending migrations before returning the connection.
   runMigrations(db);
+
+  // Auto-seed on first run: if the profiles table is empty, seed it now.
+  // seed() is idempotent (uses INSERT OR IGNORE) so calling it again is safe.
+  const { c } = db
+    .prepare("SELECT COUNT(*) AS c FROM profiles")
+    .get() as { c: number };
+  if (c === 0) {
+    seed(db);
+  }
 
   return db;
 }
@@ -86,4 +100,3 @@ const _productionDb: DatabaseSync =
   process.env.NODE_ENV !== "development"
     ? createConnection()
     : (null as unknown as DatabaseSync);
-
