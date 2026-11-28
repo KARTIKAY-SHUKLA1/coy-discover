@@ -8,7 +8,7 @@
  * seed development data) so the app is ready for the first API call.
  *
  * The `next_runtime === 'nodejs'` guard ensures this only runs in the
- * Node.js runtime, not in the Edge runtime which cannot use better-sqlite3.
+ * Node.js runtime, not in the Edge runtime which cannot use node:sqlite.
  *
  * Next.js docs: https://nextjs.org/docs/app/building-your-application/optimizing/instrumentation
  *
@@ -20,7 +20,7 @@
 
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    // Dynamic imports keep better-sqlite3 out of the Edge bundle entirely.
+    // Dynamic imports keep node:sqlite out of the Edge bundle entirely.
     const { getDb } = await import("./lib/db");
     const { seed } = await import("./lib/seed");
 
