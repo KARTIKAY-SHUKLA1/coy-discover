@@ -87,7 +87,7 @@ export default function DiscoverPage() {
         onClose={closeModal}
       />
 
-      <div className="flex flex-col px-4 pb-4 pt-2" style={{ minHeight: 'calc(100dvh - 56px - 68px)' }}>
+      <div className="flex flex-col px-4 pb-4 pt-2" style={{ minHeight: 'calc(100dvh - var(--header-height) - var(--bottom-nav-height))' }}>
 
         {/* Tagline */}
         <p className="mb-3 text-center text-sm text-[#888]">

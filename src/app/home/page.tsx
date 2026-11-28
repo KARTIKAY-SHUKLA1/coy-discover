@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AppHeader from "@/components/layout/AppHeader";
 
 export const metadata: Metadata = {
@@ -99,12 +100,12 @@ export default function HomePage() {
           <p className="text-sm text-[#6B7280]">
             Try Discover to meet new people from your campus or city.
           </p>
-          <a
+          <Link
             href="/discover"
             className="btn-coy mt-1 text-sm w-auto self-start px-5"
           >
             Go to Discover
-          </a>
+          </Link>
         </div>
       </main>
     </div>
