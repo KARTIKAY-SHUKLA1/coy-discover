@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node --experimental-sqlite node_modules/.bin/next dev",
-    "build": "node --experimental-sqlite node_modules/.bin/next build",
-    "start": "node --experimental-sqlite node_modules/.bin/next start",
+    "dev": "node --experimental-sqlite node_modules/next/dist/bin/next dev",
+    "build": "node --experimental-sqlite node_modules/next/dist/bin/next build",
+    "start": "node --experimental-sqlite node_modules/next/dist/bin/next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
-    "db:migrate": "node --experimental-sqlite node_modules/.bin/tsx scripts/migrate.ts",
-    "db:seed": "node --experimental-sqlite node_modules/.bin/tsx scripts/seed.ts",
+    "db:migrate": "node --experimental-sqlite node_modules/tsx/dist/cli.mjs scripts/migrate.ts",
+    "db:seed": "node --experimental-sqlite node_modules/tsx/dist/cli.mjs scripts/seed.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"
