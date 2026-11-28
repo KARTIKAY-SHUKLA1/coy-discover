@@ -5,7 +5,7 @@
  *
  * - Disabled while a swipe is in-flight or no profile is available.
  * - Neo-brutalist Coy style with press-down shadow effect.
- * - Fully keyboard-accessible (tabIndex, aria-labels).
+ * - Fully keyboard-accessible (aria-labels, focus-visible rings).
  */
 
 import type { SwipeDirection } from '@/types';
@@ -26,15 +26,18 @@ export function SwipeButtons({ onSwipe, isSubmitting, disabled }: SwipeButtonsPr
     'shadow-coy active:translate-x-[3px] active:translate-y-[3px] active:shadow-none';
 
   return (
-    <div className="flex items-center justify-center gap-10 py-2" role="group" aria-label="Swipe actions">
+    <div
+      className="flex items-center justify-center gap-10 py-2"
+      role="group"
+      aria-label="Swipe actions"
+    >
       {/* Pass button */}
       <button
         type="button"
-        aria-label="Pass"
+        aria-label={isSubmitting ? 'Processing…' : 'Pass'}
         className={`${baseClass} ${activeClass} bg-white focus-visible:ring-[#111111]`}
         onClick={() => onSwipe('pass')}
         disabled={isDisabled}
-        tabIndex={0}
       >
         {/* X icon */}
         <svg
@@ -57,11 +60,10 @@ export function SwipeButtons({ onSwipe, isSubmitting, disabled }: SwipeButtonsPr
       {/* Like button */}
       <button
         type="button"
-        aria-label="Like"
+        aria-label={isSubmitting ? 'Processing…' : 'Like'}
         className={`${baseClass} ${activeClass} bg-[#FF3B7F] focus-visible:ring-[#FF3B7F]`}
         onClick={() => onSwipe('like')}
         disabled={isDisabled}
-        tabIndex={0}
       >
         {/* Heart icon */}
         <svg

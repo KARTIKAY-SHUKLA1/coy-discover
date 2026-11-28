@@ -47,7 +47,7 @@ function ComingSoonToast({
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-x-4 top-20 z-50 mx-auto max-w-sm"
+      className="fixed left-1/2 top-20 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2"
     >
       <div className="flex flex-col gap-1 rounded-2xl border-2 border-[#111111] bg-white px-5 py-4 shadow-coy">
         <p className="font-bold text-[#111111]">

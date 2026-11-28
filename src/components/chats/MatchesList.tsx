@@ -93,9 +93,13 @@ export function MatchesList({ onSayHi }: MatchesListProps) {
       <p className="text-xs font-medium uppercase tracking-wide text-[#aaa]">
         {matches.length} mutual match{matches.length !== 1 ? 'es' : ''}
       </p>
-      {matches.map((match) => (
-        <MatchListItem key={match.id} match={match} onSayHi={onSayHi} />
-      ))}
+      <ul className="flex flex-col gap-3 list-none p-0 m-0" aria-label="Mutual matches">
+        {matches.map((match) => (
+          <li key={match.id}>
+            <MatchListItem match={match} onSayHi={onSayHi} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

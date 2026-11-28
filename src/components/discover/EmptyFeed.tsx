@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 export function EmptyFeed() {
   return (
-    <div className="empty-state flex flex-col items-center gap-5 px-6 py-10 text-center">
+    <div className="empty-state" role="status" aria-label="No more profiles">
       {/* Illustration */}
       <div
         aria-hidden="true"
@@ -21,18 +21,15 @@ export function EmptyFeed() {
         <h2 className="text-xl font-bold text-[#111111]">
           You&apos;ve seen everyone for now
         </h2>
-        <p className="text-sm text-[#666]">
+        <p className="text-sm text-[#6B7280]">
           Check back later — new people join every day.
         </p>
-        <p className="text-sm text-[#666]">
+        <p className="text-sm text-[#6B7280]">
           In the meantime, see who you matched with.
         </p>
       </div>
 
-      <Link
-        href="/chats"
-        className="btn-coy mt-2 inline-block rounded-full border-2 border-[#111111] bg-[#FF3B7F] px-6 py-2.5 text-sm font-semibold text-white shadow-coy transition-transform active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
-      >
+      <Link href="/chats" className="btn-coy mt-2 w-auto px-6">
         See your matches
       </Link>
     </div>

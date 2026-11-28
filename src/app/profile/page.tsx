@@ -85,7 +85,9 @@ export default function ProfilePage() {
               style={{ backgroundColor: "var(--coy-pink)", border: "1px solid #111111" }}
               role="switch"
               aria-checked="true"
-              aria-label="Alerts"
+              aria-label="Alerts (not yet configurable)"
+              aria-disabled="true"
+              tabIndex={-1}
             >
               <span
                 className="absolute right-0.5 top-0.5 w-5 h-5 rounded-full bg-white"

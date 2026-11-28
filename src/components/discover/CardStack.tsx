@@ -23,7 +23,7 @@ export function CardStack({ profiles, onSwipe, isSubmitting }: CardStackProps) {
   const visibleProfiles = profiles.slice(0, 3);
 
   return (
-    <div className="relative w-full" style={{ height: '460px' }}>
+    <div className="relative w-full" style={{ height: 'min(460px, calc(100dvh - 280px))' }}>
       <AnimatePresence>
         {[...visibleProfiles].reverse().map((profile, reversedIdx) => {
           const stackIndex = visibleProfiles.length - 1 - reversedIdx;

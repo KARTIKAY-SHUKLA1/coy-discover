@@ -105,6 +105,9 @@ export function SwipeCard({
         drag={isTop && !isSubmitting ? 'x' : false}
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.9}
+        aria-label={`${profile.name}, ${profile.age}`}
+        aria-roledescription="Swipe card"
+        role="article"
         onDragEnd={(_event, info) => {
           const { offset, velocity } = info;
           if (
