@@ -24,10 +24,12 @@ export interface ProfileFeedItem {
   id: string;
   name: string;
   age: number;
-  photo_url: string;
+  /** URL to the profile photo (randomuser.me CDN in development) */
+  avatar_url: string;
   bio: string;
-  city: string;
-  college: string | null;
+  college: string;
+  course: string;
+  year: number;
   interests: string[];
 }
 

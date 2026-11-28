@@ -10,6 +10,20 @@ const nextConfig = {
       },
     ],
   },
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      // node:sqlite is a Node.js 22 built-in — it must never be bundled for
+      // the browser. These fallbacks tell webpack to silently ignore it on
+      // the client bundle, preventing "Module not found" build errors.
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        path: false,
+        crypto: false,
+      };
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
